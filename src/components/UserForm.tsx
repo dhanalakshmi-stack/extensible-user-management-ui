@@ -29,23 +29,47 @@ function UserForm({ onSubmit, editingUser }: any) {
     <form onSubmit={handleSubmit}>
       <Stack spacing={2}>
 
-        {userFormSchema.map((field:any) => (
-    <TextField
-  label={field.label}
-  type={field.type}
-  fullWidth
-  required={field.required}
-  value={formData[field.name] || ""}
-  onChange={(e) => handleChange(field.name, e.target.value)}
-  InputLabelProps={
-    field.type === "date" ? { shrink: true } : {}
-  }
-  placeholder={
-    field.type === "date" ? "Select date" : ""
-  }
-/>
+  {userFormSchema.map((field:any) => (
+  <TextField
+    key={field.name}
+    label={field.label}
+    type={field.type}
+    fullWidth
+    required={field.required}
+    value={formData[field.name] || ""}
+    
+    onChange={(e) => {
+      let value = e.target.value;
 
-        ))}
+      // Restrict phone to numbers only while typing
+      if (field.name === "phone") {
+        value = value.replace(/[^0-9]/g, "");
+      }
+
+      // Restrict name fields to letters only
+      if (field.name === "firstName" || field.name === "lastName") {
+        value = value.replace(/[^A-Za-z ]/g, "");
+      }
+
+      handleChange(field.name, value);
+    }}
+
+    inputProps={{
+      pattern: field.pattern
+    }}
+
+    helperText={field.errorMessage}
+
+    InputLabelProps={
+      field.type === "date" ? { shrink: true } : {}
+    }
+
+    placeholder={
+      field.type === "date" ? "Select date" : ""
+    }
+  />
+))}
+
 
         <Button type="submit" variant="contained">
           {editingUser ? "Update User" : "Add User"}
