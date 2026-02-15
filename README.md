@@ -1,74 +1,152 @@
-# React + TypeScript + Vite
+# React Extensible User CRUD App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React CRUD application built using Material UI and JSON Server.
 
-Currently, two official plugins are available:
+This application allows managing users with Create, Read, Update and Delete functionality and is designed with future extensibility in mind.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Create User
+- View Users
+- Update User
+- Delete User
+- Form Validation
+- Dark / Light Mode UI
+- Toast Notifications
+- Serial Number Table
+- Config Driven Form (Extensible)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧩 Extensibility (Main Highlight)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The form is built using a configuration-driven architecture.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This allows adding new fields like:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Date of Birth
+- Address
+- Gender
+- etc.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+WITHOUT rewriting UI logic.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# extensible-user-management-ui
+## ➕ How To Add New Field
+
+Go to:
+
+src/config/formFields.ts
+
+Add new object:
+
+Example:
+
+{
+  name: "dob",
+  label: "Date of Birth",
+  type: "date",
+  required: true
+}
+
+That's it ✅  
+Form UI updates automatically.
+
+No need to modify:
+
+❌ Form component  
+❌ Validation logic  
+❌ Table logic  
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Install dependencies
+
+npm install
+
+---
+
+### 2. Run Frontend
+
+npm run dev
+
+---
+
+### 3. Run Mock Backend (JSON Server)
+
+If json-server is not installed globally, run:
+
+npx json-server --watch db.json --port 5000
+
+This will start mock API at:
+
+http://localhost:5000/users
+
+---
+
+## 📂 Sample db.json
+
+If db.json is not present, create it in root folder:
+
+{
+  "users": []
+}
+
+---
+
+## 🌐 API
+
+Using JSON Server for mock API.
+
+Base URL:
+
+http://localhost:5000/users
+
+Supports:
+
+GET /users  
+POST /users  
+PUT /users/:id  
+DELETE /users/:id  
+
+---
+
+## 🧠 Design Decisions
+
+- Used Material UI for clean UI
+- Config-based form for scalability
+- Reusable components
+- Single form handles create & update
+- Async API handling
+- Toast feedback for UX
+
+---
+
+## 🛠 Tech Stack
+
+- React
+- TypeScript
+- Material UI
+- JSON Server
+- React Toastify
+
+---
+
+## 📦 Deployment
+
+Deployed using Vercel.
+
+---
+
+## 📌 Assumptions
+
+- JSON Server used as mock backend
+- IDs auto generated
+- API expected to support CRUD endpoints
+
+---
